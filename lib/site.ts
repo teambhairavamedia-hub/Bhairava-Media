@@ -3,7 +3,9 @@ export const siteConfig = {
   tagline: "Turn Attention Into Revenue.",
   description:
     "A modern media and marketing company dedicated to building powerful brand presence through innovative content, digital marketing, and AI-powered solutions.",
-  email: "hello@bhairavamedia.com",
+  email: "hello@bhairavamedia.in",
+  /* Email links open Gmail's compose window (works without a desktop mail app) */
+  emailComposeUrl: "https://mail.google.com/mail/?view=cm&fs=1&to=hello@bhairavamedia.in",
   social: {
     instagram: "https://www.instagram.com/bhairava.media/",
     linkedin: "https://www.linkedin.com/company/bhairava-mediaa",
@@ -11,8 +13,8 @@ export const siteConfig = {
   },
   nav: [
     { label: "Home", href: "/" },
-    { label: "About", href: "/about" },
     { label: "Case Studies", href: "/work" },
+    { label: "About Us", href: "/about" },
     { label: "Contact", href: "/contact" },
   ],
   cta: {

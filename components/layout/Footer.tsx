@@ -109,7 +109,9 @@ export function Footer() {
           <div className="flex flex-col gap-3">
             <p className="label-eyebrow text-white/60 mb-2 font-semibold">Connect</p>
             <a
-              href={`mailto:${siteConfig.email ?? "hello@bhairavamedia.com"}`}
+              href={siteConfig.emailComposeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
               className="text-[0.8125rem] font-medium text-white/50 transition-colors hover:text-white"
               style={{ fontFamily: "var(--font-dm-sans), sans-serif" }}
             >

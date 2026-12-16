@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { gsap, registerGsap } from "@/hooks/useGsap";
@@ -477,128 +477,85 @@ type StoryStickyProps = {
   ready?: boolean;
 };
 
-const chapters = [
-  {
-    num: "01",
-    phase: "Discover",
-    title: "Audience intelligence.",
-    body: "We audit competitor funnels, decode market patterns, and leverage AI insights to map exactly where your audience's attention lives — before a single campaign launches.",
-  },
-  {
-    num: "02",
-    phase: "Create",
-    title: "Cinematic content & campaigns.",
-    body: "From high-impact brand videos to performance ad systems, we craft assets and launch paid channels engineered for retention, conversion, and deep brand equity.",
-  },
-  {
-    num: "03",
-    phase: "Scale",
-    title: "AI & automation loops.",
-    body: "We integrate custom dashboards, retention CRM loops, and AI-driven workflows that compound results — turning marketing into a self-reinforcing growth engine.",
-  },
-];
+/* Our Process, as on the Little Giant Labs homepage: heading beside its intro, then four steps joined by a line that
+   draws once the steps scroll into view (a row on desktop, a vertical timeline on phones) */
+const processCopy = {
+  eyebrow: "A simple, repeatable process",
+  title: "From business challenge to",
+  titleEmphasis: "meaningful impact",
+  intro: "A clear process keeps the work focused, collaborative and connected to the outcome.",
+  steps: [
+    {
+      title: "Understand",
+      description: "Clarify your business objectives, audience, challenges and definition of success.",
+    },
+    {
+      title: "Position",
+      description: "Define the strategic direction, core message and approach that will make the work relevant.",
+    },
+    {
+      title: "Create",
+      description: "Develop the concepts, stories, content and creative assets needed to bring the strategy to life.",
+    },
+    {
+      title: "Activate & Learn",
+      description: "Launch the work across relevant channels, review performance and identify opportunities to improve.",
+    },
+  ],
+};
 
 export function StorySticky({ ready = true }: StoryStickyProps) {
-  const sectionRef = useRef<HTMLDivElement>(null);
+  const stepsRef = useRef<HTMLOListElement>(null);
 
+  /* Draw the line once the steps are in view. The class is added only after JS runs, so without JS the steps show. */
   useEffect(() => {
     if (!ready) return;
-
-    registerGsap();
-    const section = sectionRef.current;
-    if (!section) return;
-
-    const panels = gsap.utils.toArray<HTMLElement>(".story-panel");
-
-    const ctx = gsap.context(() => {
-      gsap.from(".story-heading", {
-        y: 50,
-        opacity: 0,
-        duration: 1.15,
-        ease: "power3.out",
-        scrollTrigger: {
-          trigger: section,
-          start: "top 75%",
-        },
-      });
-
-      panels.forEach((panel) => {
-        gsap.fromTo(
-          panel,
-          { opacity: 0.18, scale: 0.95, y: 60 },
-          {
-            opacity: 1,
-            scale: 1,
-            y: 0,
-            scrollTrigger: {
-              trigger: panel,
-              start: "top 80%",
-              end: "top 40%",
-              scrub: 0.6,
-            },
-          }
-        );
-
-        gsap.to(panel, {
-          opacity: 0.3,
-          scale: 0.97,
-          scrollTrigger: {
-            trigger: panel,
-            start: "bottom 40%",
-            end: "bottom 15%",
-            scrub: 0.6,
-          },
-        });
-      });
-    }, section);
-
-    return () => ctx.revert();
+    const steps = stepsRef.current;
+    if (!steps) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      steps.classList.add("is-drawn");
+      return;
+    }
+    steps.classList.add("will-draw");
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          steps.classList.add("is-drawn");
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.35 },
+    );
+    observer.observe(steps);
+    return () => observer.disconnect();
   }, [ready]);
 
   return (
-    <Section theme="light" className="relative px-6 py-28 md:px-10 lg:px-16">
-      <div
-        ref={sectionRef}
-        className="mx-auto grid max-w-[1400px] gap-16 lg:grid-cols-[0.9fr_1.1fr]"
-      >
-        <div className="lg:sticky lg:top-36 lg:self-start">
-          <p className="label-eyebrow mb-5 text-[#0a0a0a]/40">
-            Our Process
-          </p>
-          <h2 className="story-heading mt-6 text-[clamp(2.5rem,6vw,4.75rem)] font-bold leading-[0.96] tracking-[-0.04em] text-[#0a0a0a]" style={{ fontFamily: "var(--font-syne), sans-serif" }}>
-            Three steps to
-            <br />
-            <span className="text-[#0a0a0a]/25">scale.</span>
+    <Section theme="light" className="bm-process relative">
+      <div className="mx-auto max-w-[1400px] px-6 md:px-10 lg:px-16">
+        <div className="bm-process-head">
+          <p className="bm-eyebrow">{processCopy.eyebrow}</p>
+          <h2 id="process-title" style={{ fontFamily: "var(--font-syne), sans-serif" }}>
+            {processCopy.title}
+            <em>{processCopy.titleEmphasis}</em>
           </h2>
-          <p className="mt-6 max-w-sm text-[0.9375rem] leading-[1.7] text-theme-muted font-light">
-            We bridge the gap between creative storytelling and analytical performance, taking brands from launch to scale.
-          </p>
+          <p>{processCopy.intro}</p>
         </div>
 
-        <div className="space-y-12">
-          {chapters.map((chapter) => (
-            <article
-              key={chapter.num}
-              className="story-panel rounded-[2rem] p-8 md:p-12 border border-[#e4e4e7] bg-white shadow-[0_20px_40px_rgba(0,0,0,0.04)] relative overflow-hidden"
-              style={{ willChange: "transform, opacity" }}
-            >
-              <div className="flex items-center justify-between">
-                <span className="label-eyebrow text-[#0a0a0a]/38">
-                  Phase {chapter.num} — {chapter.phase}
-                </span>
-                <span className="text-sm font-semibold text-[#0a0a0a]/12 tracking-[-0.02em]">
-                  {chapter.num}
-                </span>
+        <ol className="bm-process-steps" ref={stepsRef}>
+          <li className="bm-process-runner" aria-hidden="true" />
+          {processCopy.steps.map((step, index) => (
+            <li className="bm-process-step" key={step.title} style={{ "--step": index } as CSSProperties}>
+              <span className="bm-process-marker" aria-hidden="true">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <div>
+                <h3 style={{ fontFamily: "var(--font-syne), sans-serif" }}>{step.title}</h3>
+                <p>{step.description}</p>
               </div>
-              <h3 className="mt-6 text-[clamp(1.5rem,3vw,2.25rem)] font-bold tracking-[-0.04em] leading-[1.0] text-[#0a0a0a]" style={{ fontFamily: "var(--font-syne), sans-serif" }}>
-                {chapter.title}
-              </h3>
-              <p className="mt-4 max-w-xl text-[0.9375rem] leading-[1.7] text-[#0a0a0a]/52 font-light">
-                {chapter.body}
-              </p>
-            </article>
+            </li>
           ))}
-        </div>
+        </ol>
       </div>
     </Section>
   );
