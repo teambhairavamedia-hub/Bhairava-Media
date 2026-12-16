@@ -10,7 +10,6 @@ import {
   MarqueeText,
   StorySticky,
   HorizontalPortfolio,
-  ReelStack,
   TestimonialsAsymmetric,
 } from "@/components/experience/HomeSections";
 
@@ -85,9 +84,6 @@ export function HomeExperience() {
 
         {/* ⑤ Portfolio — light */}
         <HorizontalPortfolio ready={introComplete} />
-
-        {/* ⑥ Reels — BLACK (the one dark section) */}
-        <ReelStack ready={introComplete} />
 
         {/* ⑦ Testimonials — light */}
         {/* <TestimonialsAsymmetric /> */}
