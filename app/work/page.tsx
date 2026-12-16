@@ -1,64 +1,52 @@
 import type { Metadata } from "next";
 import { Container } from "@/components/layout/Container";
-import { PageHeader } from "@/components/layout/PageHeader";
 import { CaseStudyGrid } from "@/components/work/CaseStudyGrid";
-import { Section } from "@/components/ui/Section";
+import { siteConfig } from "@/lib/site";
 
+const title = "Case Studies";
+const description =
+  "Selected brand strategy, employer branding, ad production and digital growth work by Bhairava Media for enterprise, technology and consumer brands.";
+
+/* Rendered as "Case Studies | Bhairava Media" by the root layout's title template */
 export const metadata: Metadata = {
-  title: "Work — Bhairava Media",
-  description:
-    "Selected case studies, brand campaigns, and performance results. See how we turn attention into revenue.",
+  title,
+  description,
+  openGraph: {
+    type: "website",
+    siteName: siteConfig.name,
+    title: `${title} | ${siteConfig.name}`,
+    description,
+  },
+  twitter: {
+    card: "summary",
+    title: `${title} | ${siteConfig.name}`,
+    description,
+  },
 };
 
 export default function WorkPage() {
   return (
-    <main>
-      <PageHeader
-        eyebrow="Selected Work"
-        title="Stories that drive results."
-        description="Every project is a system — strategy, creative, and performance working together. Hover to preview each campaign."
-        theme="dark"
-      />
-
-      {/* Case Study Grid */}
-      <Section theme="light">
-        <Container className="py-16 md:py-20">
-          <CaseStudyGrid />
-        </Container>
-      </Section>
-
-      {/* Results Marquee Banner */}
-      <Section theme="dark" className="py-5 md:py-6 overflow-hidden border-t border-white/10" style={{ background: "#800000" }}>
-        <div className="flex whitespace-nowrap gap-12 animate-[marquee-stats_20s_linear_infinite]">
-          {[
-            "120M+ Views Delivered",
-            "₹4.5Cr+ Revenue Generated",
-            "10+ Brands Scaled",
-            "400% Average ROAS",
-            "94% Client Retention",
-            "850+ Campaigns Launched",
-            "120M+ Views Delivered",
-            "₹4.5Cr+ Revenue Generated",
-            "10+ Brands Scaled",
-            "400% Average ROAS",
-          ].map((stat, i) => (
-            <span
-              key={i}
-              className="text-sm md:text-base uppercase tracking-widest text-white/50 font-semibold shrink-0"
-              style={{ fontFamily: "var(--font-syne), sans-serif" }}
-            >
-              {stat}
-              <span className="mx-6 text-white/15">✦</span>
-            </span>
-          ))}
-        </div>
-        <style>{`
-          @keyframes marquee-stats {
-            0% { transform: translateX(0); }
-            100% { transform: translateX(-50%); }
-          }
-        `}</style>
-      </Section>
+    <main
+      data-section-theme="light"
+      className="section-light min-h-screen pb-16 pt-28 md:pb-24 md:pt-32 xl:pt-40 [&_:is(h1,h2,h3)]:[overflow-wrap:break-word]"
+    >
+      <Container>
+        <header className="mb-12 max-w-3xl md:mb-16">
+          <p className="bm-eyebrow" style={{ marginBottom: "1.25rem" }}>Selected Work</p>
+          <h1
+            className="text-balance text-[clamp(2rem,4.8vw,3.75rem)] font-bold leading-[1.04] tracking-[-0.04em] text-[#0a0a0a]"
+            style={{ fontFamily: "var(--font-syne), sans-serif" }}
+          >
+            Work organised by
+            <span className="block text-[#800000]">who we build for</span>
+          </h1>
+          <p className="mt-6 max-w-2xl border-l-2 border-[#800000]/55 pl-5 text-base leading-[1.8] text-[#0a0a0a]/75 md:text-lg">
+            Explore brand strategy, employer branding, ad production and digital growth projects structured by buyer
+            type — from enterprise institutions and technology innovators to consumer brands and entertainment.
+          </p>
+        </header>
+        <CaseStudyGrid />
+      </Container>
     </main>
   );
 }

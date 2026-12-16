@@ -160,3 +160,158 @@ export const experienceConfig = {
     },
   ],
 };
+
+/* ── Case Studies page (/work) ─────────────────────────────────────────────
+   Portfolio organised by buyer type, as on the Little Giant Labs work page. IDFC FIRST Bank and Quberx lead as
+   flagship case studies. Freshoo and Gripstone images are self-hosted in public/media/work. */
+const blob = "https://6xft9z0vzph7qrfh.public.blob.vercel-storage.com/media";
+
+export type BuyerTypeKey = "enterprise-bfsi" | "b2b-technology" | "consumer-growth" | "consumer-entertainment";
+
+export const buyerTypeOrder: readonly BuyerTypeKey[] = [
+  "enterprise-bfsi",
+  "b2b-technology",
+  "consumer-growth",
+  "consumer-entertainment",
+];
+
+export const buyerTypeLabels: Record<BuyerTypeKey, string> = {
+  "enterprise-bfsi": "Enterprise & BFSI",
+  "b2b-technology": "B2B & Technology",
+  "consumer-growth": "Consumer & Growth Brands",
+  "consumer-entertainment": "Consumer & Entertainment",
+};
+
+export const serviceLabels = {
+  "brand-strategy": "Brand Strategy",
+  "creative-content": "Creative & Content",
+  "digital-growth": "Digital Growth",
+  "employer-brand": "Employer Brand",
+  "technology-product": "Technology & Product Marketing",
+} as const;
+
+export type ServiceKey = keyof typeof serviceLabels;
+
+export interface WorkPortfolioItem {
+  slug: string;
+  client: string;
+  buyerType: BuyerTypeKey;
+  displayTag: string;
+  description: string;
+  approach?: string;
+  image: string;
+  detailImage?: string;
+  video?: string;
+  mediaType: "image" | "video";
+  featured: boolean;
+  services: readonly ServiceKey[];
+}
+
+export const workPortfolio: readonly WorkPortfolioItem[] = [
+  {
+    slug: "idfc-first-bank",
+    client: "IDFC FIRST Bank",
+    buyerType: "enterprise-bfsi",
+    displayTag: "Emerging Banker Program",
+    description:
+      "IDFC FIRST Bank needed a high-impact recruitment and branding showcase for its Emerging Banker Program to attract top financial talent from across India.",
+    approach:
+      "Cinematic storytelling around career acceleration, employee culture, and financial leadership, supported by multi-channel video assets and landing-page media.",
+    image: `${blob}/idfc/cover-jYaxUmuyWHMwQXnUAicpcMULOwZWkV.jpg`,
+    video: `${blob}/idfc/video-Bt4IUHGUoYCylDoaOkpiO6OCKNI1ji.mp4`,
+    mediaType: "video",
+    featured: true,
+    services: ["employer-brand", "creative-content", "digital-growth"],
+  },
+  {
+    slug: "quberx-brand-identity",
+    client: "Quberx",
+    buyerType: "b2b-technology",
+    displayTag: "Brand Identity",
+    description:
+      "Quberx needed a modern, minimalist brand system and asset library to position itself as a forward-thinking technology innovator.",
+    approach: "Custom visual identity guidelines, digital interface concepts, and marketing creative.",
+    image: `${blob}/quberx/cover-qvGLBDtuKOJ9WVQIIa99KUAYOcEFuC.jpeg`,
+    detailImage: `${blob}/quberx/detail1-i0R0EHRObjBAXtG81lXirWNgd7Yhzp.jpeg`,
+    mediaType: "image",
+    featured: true,
+    services: ["brand-strategy", "creative-content", "technology-product"],
+  },
+  {
+    slug: "freshoo",
+    client: "Freshoo",
+    buyerType: "consumer-growth",
+    displayTag: "Brand Identity",
+    description:
+      "Give a new vegetable retailer an identity that stands out from day one, from the storefront to the packaging to social media.",
+    approach:
+      "One consistent identity across the store, bags, cups, containers and staff apron, with launch social creatives that tell the brand’s story: “One Month of Freshoo” and “From Scratch to Fresh”.",
+    image: "/media/work/freshoo.png",
+    mediaType: "image",
+    featured: false,
+    services: ["brand-strategy", "digital-growth"],
+  },
+  {
+    slug: "lsf",
+    client: "LSF",
+    buyerType: "consumer-growth",
+    displayTag: "Gripstone: Product Branding",
+    description:
+      "Build a distinct digital identity for Gripstone and make its patented product proposition visible to the right construction and industry audience.",
+    approach:
+      "Built and launched Gripstone’s dedicated social media presence with a consistent product-focused content strategy, turning technical information into easy-to-understand content about product benefits, applications and use cases.",
+    image: "/media/work/gripstone.jpg",
+    mediaType: "image",
+    featured: false,
+    services: ["brand-strategy", "creative-content"],
+  },
+  {
+    slug: "adhyaksh-film-shoot",
+    client: "Adhyaksh (Bhairava Films)",
+    buyerType: "consumer-entertainment",
+    displayTag: "Film Campaign",
+    description:
+      "Bhairava Films’ official announcement shoot for ‘Adhyaksh’ called for dynamic promotional posters and high-energy social creative.",
+    approach: "Creative direction, set design, portrait photography, promotional assets, and digital rollout.",
+    image: `${blob}/song_1/cover-ig4m42lSOxVxDky1UKzo3QuyWZkt5G.webp`,
+    mediaType: "image",
+    featured: false,
+    services: ["creative-content"],
+  },
+  {
+    slug: "danny-pandit-brahmaa",
+    client: "Zat Pat Pata Pat Anthem",
+    buyerType: "consumer-entertainment",
+    displayTag: "Music & Viral Campaign",
+    description:
+      "The project aimed to build momentum and explosive viral traction for the official anthem launch featuring Danny Pandit and Brahmaa.",
+    approach: "Social hooks, creative teasers, and multi-format promotional campaigns across Instagram and YouTube.",
+    image: `${blob}/song_2/cover-ofYGHs0KFj5hBXMqe6lQ9dfsRQAdj0.jpeg`,
+    mediaType: "image",
+    featured: false,
+    services: ["creative-content", "digital-growth"],
+  },
+  {
+    slug: "erik-vinmayi-96",
+    client: "Erik & Vinmayi Music - '96'",
+    buyerType: "consumer-entertainment",
+    displayTag: "Music Visual Campaign",
+    description: "A nostalgic, emotional visual campaign for the release of the ‘96’ music track.",
+    image: `${blob}/song_3/cover-WRNpDfrTCKIpngYIFVW4DjeWUMk9xa.jpeg`,
+    mediaType: "image",
+    featured: false,
+    services: ["creative-content"],
+  },
+  {
+    slug: "commercial-adshoot-series",
+    client: "Commercial Youth Series",
+    buyerType: "consumer-entertainment",
+    displayTag: "Viral Commercial Series",
+    description:
+      "A humorous, relatable commercial series designed to capture Gen-Z and millennial attention across social feeds.",
+    image: `${blob}/song_4/cover-AEeKQ8e0uqPS51YwLndLlqF8T51ON1.jpeg`,
+    mediaType: "image",
+    featured: false,
+    services: ["creative-content", "digital-growth"],
+  },
+];
