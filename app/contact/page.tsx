@@ -57,11 +57,13 @@ export default function ContactPage() {
                 <div className="space-y-1">
                   <span className="text-[11px] text-black/40 font-light block">Partnerships & Strategy</span>
                   <a
-                    href="mailto:hello@bhairavamedia.com"
+                    href={siteConfig.emailComposeUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="text-lg md:text-xl font-bold text-black hover:text-[#d4af37] transition-colors duration-200 inline-block border-b border-black/10 pb-1"
                     style={{ fontFamily: "var(--font-syne), sans-serif" }}
                   >
-                    hello@bhairavamedia.com
+                    {siteConfig.email}
                   </a>
                 </div>
 

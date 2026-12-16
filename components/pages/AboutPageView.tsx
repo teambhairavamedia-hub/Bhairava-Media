@@ -7,6 +7,7 @@ import { Container } from "@/components/layout/Container";
 import { Section } from "@/components/ui/Section";
 import { Card } from "@/components/ui/Card";
 import { ChartIcon, CompassIcon, LayersIcon, SparkIcon } from "@/components/ui/Icons";
+import { siteConfig } from "@/lib/site";
 
 /* About page: layout and copy from the Little Giant Labs About page, with the company name changed to Bhairava Media
    and Bhairava's colours and fonts. */
@@ -91,8 +92,6 @@ const about = {
     title: "Let’s solve *the right problem first.*",
     paragraph:
       "Tell us what you’re trying to achieve. We’ll start with your business challenge and explore where strategy, creative and digital execution can make a difference.",
-    button: "Discuss Your Business Challenge",
-    href: "/contact",
   },
 };
 
@@ -323,9 +322,13 @@ export function AboutPageView() {
               {accentTitle(cta.title)}
             </h2>
             <p className="mx-auto mt-5 max-w-3xl text-base leading-[1.8] text-[#0a0a0a]/75 md:text-lg">{cta.paragraph}</p>
-            <Link href={cta.href} className="bm-cta mt-8">
-              {cta.button}
-              <span aria-hidden="true">→</span>
+            {/* Same pill as the header's "Book Strategy Call" button */}
+            <Link
+              href={siteConfig.cta.href}
+              className="mt-8 inline-flex items-center rounded-full bg-[#800000] px-5 py-[0.55rem] text-[0.6875rem] font-semibold uppercase tracking-[0.18em] text-white transition-opacity duration-300 hover:opacity-[0.82]"
+              style={{ fontFamily: "var(--font-dm-sans), sans-serif" }}
+            >
+              {siteConfig.cta.label}
             </Link>
           </motion.div>
         </Container>

@@ -415,3 +415,140 @@ html.lenis, html.lenis body {
   .bm-icon-badge, .about-story-icon { transition: none; }
   .group:hover .bm-icon-badge, .group:hover .about-story-icon { transform: none; }
 }
+
+/* ── Our Process (homepage; layout from Little Giant Labs, in Bhairava colours) ── */
+.bm-process { padding-block: clamp(4.5rem, 9vw, 7.5rem); border-top: 1px solid rgba(10, 10, 10, 0.06); }
+.bm-process-head { display: grid; grid-template-columns: minmax(0, 1fr); margin-bottom: clamp(2.5rem, 5vw, 4rem); }
+.bm-process-head h2 {
+  margin: 1rem 0 0;
+  color: #0a0a0a;
+  font-size: clamp(1.75rem, 4.2vw, 3.25rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+.bm-process-head h2 em { display: block; color: #800000; font-style: normal; }
+.bm-process-head > p:last-child {
+  margin: 1.25rem 0 0;
+  padding-left: 1.25rem;
+  border-left: 2px solid rgba(128, 0, 0, 0.55);
+  color: rgba(10, 10, 10, 0.7);
+  font-size: clamp(1.05rem, 1.5vw, 1.25rem);
+  line-height: 1.7;
+}
+
+.bm-process-steps {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(1rem, 2.5vw, 2rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* Line behind the markers: a faint track, then the drawn gradient */
+.bm-process-steps::before,
+.bm-process-steps::after { content: ""; position: absolute; z-index: -1; top: 1.5rem; left: 1.5rem; right: 1.5rem; height: 2px; border-radius: 2px; }
+.bm-process-steps::before { background: rgba(128, 0, 0, 0.15); }
+.bm-process-steps::after {
+  background: linear-gradient(90deg, #800000, #a51c1c 50%, #d4af37);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 2.4s cubic-bezier(0.65, 0, 0.35, 1);
+}
+.bm-process-steps.is-drawn::after { transform: scaleX(1); }
+/* A soft glow that keeps running along the line once it is drawn */
+.bm-process-runner { position: absolute; z-index: -1; top: calc(1.5rem - 5px); left: 1.5rem; right: 1.5rem; height: 12px; pointer-events: none; opacity: 0; transition: opacity 0.6s ease 2.4s; }
+.bm-process-runner::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 90px;
+  height: 12px;
+  border-radius: 999px;
+  background: radial-gradient(closest-side, #f3dc9a, rgba(212, 175, 55, 0.45) 55%, transparent);
+  filter: blur(1px);
+  transform: translateX(-45px);
+}
+.bm-process-steps.is-drawn .bm-process-runner { opacity: 1; }
+.bm-process-steps.is-drawn .bm-process-runner::before { animation: bm-process-run 6s cubic-bezier(0.45, 0, 0.55, 1) 2.4s infinite; }
+@keyframes bm-process-run { from { left: 0; } to { left: 100%; } }
+@keyframes bm-process-pulse { 0%, 100% { transform: scale(1); } 6% { transform: scale(1.14); } 14% { transform: scale(1); } }
+
+.bm-process-step { position: relative; display: flex; flex-direction: column; }
+.bm-process-marker {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  margin-bottom: 1.5rem;
+  border: 1px solid rgba(128, 0, 0, 0.4);
+  border-radius: 50%;
+  background: #ffffff;
+  color: #800000;
+  font-family: var(--font-dm-sans), sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  box-shadow: 0 0 0 6px #ffffff;
+  transition: background 0.5s ease, color 0.5s ease, border-color 0.5s ease;
+  transition-delay: calc(var(--step) * 0.6s);
+}
+.bm-process-steps.is-drawn .bm-process-marker {
+  border: 1.5px solid #d4af37;
+  background: linear-gradient(145deg, #9a1010, #660000);
+  color: #fff3d1;
+  animation: bm-process-pulse 6s ease-out infinite;
+  animation-delay: calc(2.4s + var(--step) * 1.5s);
+}
+.bm-process-step > div {
+  flex: 1;
+  padding: clamp(1.1rem, 2vw, 1.5rem);
+  border: 1px solid rgba(128, 0, 0, 0.14);
+  border-radius: 1rem;
+  background:
+    radial-gradient(120% 80% at 0% 0%, rgba(128, 0, 0, 0.05), transparent 60%),
+    radial-gradient(90% 70% at 100% 100%, rgba(212, 175, 55, 0.08), transparent 65%),
+    #ffffff;
+}
+.bm-process-step h3 { margin: 0 0 0.65rem; color: #0a0a0a; font-size: clamp(1.1rem, 1.5vw, 1.4rem); font-weight: 700; line-height: 1.2; letter-spacing: -0.03em; }
+.bm-process-step h3::after { content: ""; display: block; width: 1.75rem; height: 2px; margin-top: 0.6rem; border-radius: 2px; background: linear-gradient(90deg, #800000, #d4af37); }
+.bm-process-step p { margin: 0; color: rgba(10, 10, 10, 0.62); font-family: var(--font-dm-sans), sans-serif; font-size: clamp(0.95rem, 1.1vw, 1.02rem); line-height: 1.65; }
+.bm-process-step h3,
+.bm-process-step p { transition: opacity 0.6s ease, transform 0.6s ease; transition-delay: calc(var(--step) * 0.6s + 0.15s); }
+.bm-process-steps.will-draw:not(.is-drawn) .bm-process-step h3,
+.bm-process-steps.will-draw:not(.is-drawn) .bm-process-step p { opacity: 0; transform: translateY(10px); }
+
+/* Tablet: two steps per row, no horizontal line */
+@media (max-width: 1000px) {
+  .bm-process-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 2rem; }
+  .bm-process-steps::before, .bm-process-steps::after, .bm-process-runner { display: none; }
+}
+/* Phones: a vertical timeline, each step's line drawn down to the next */
+@media (max-width: 700px) {
+  .bm-process-steps { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .bm-process-step { display: grid; grid-template-columns: 3rem minmax(0, 1fr); gap: 1.1rem; padding-bottom: 2rem; }
+  .bm-process-step:last-child { padding-bottom: 0; }
+  .bm-process-step:not(:last-child)::before,
+  .bm-process-step:not(:last-child)::after { content: ""; position: absolute; top: 3rem; bottom: 0; left: calc(1.5rem - 1px); width: 2px; }
+  .bm-process-step:not(:last-child)::before { background: rgba(128, 0, 0, 0.15); }
+  .bm-process-step:not(:last-child)::after {
+    background: linear-gradient(180deg, #800000, #d4af37);
+    transform: scaleY(0);
+    transform-origin: top;
+    transition: transform 0.6s ease;
+    transition-delay: calc(var(--step) * 0.6s + 0.3s);
+  }
+  .bm-process-steps.is-drawn .bm-process-step::after { transform: scaleY(1); }
+  .bm-process-marker { margin-bottom: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bm-process-steps::after, .bm-process-marker, .bm-process-step h3, .bm-process-step p, .bm-process-step::after { transition: none; }
+  .bm-process-steps.is-drawn .bm-process-marker, .bm-process-steps.is-drawn .bm-process-runner::before { animation: none; }
+}
